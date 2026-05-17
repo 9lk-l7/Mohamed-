@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        header {
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            background: linear-gradient(360deg, hsl(0, 0%, 99%) 0%, hsl(0, 0%, 48%) 100%);
+            position: relative;
+        }
+
+        h1 {
+            margin-top: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bolder;
+            font-size: 40px;
+            text-transform: capitalize;
+            word-spacing: -4px;
+        }
+
+        h1::first-letter {
+            font-size: 50px;
+            color: rgb(255, 0, 0);
+        }
+
+        a img {
+            width: 50px;
+            height: 40px;
+            position: absolute;
+            left: 0.5%;
+            top: 25%;
+            mix-blend-mode: multiply;
+            /* لازالة الخلفية من الصورة png */
+        }
+
+        a img:hover {
+            scale: 1.1;
+        }
+
+        /*________________________________________________________*/
+        .main {
+            padding: 20px;
+            flex: 1;
+        }
+
+        table {
+            width: 100%;
+            /* border-left: rgba(0, 0, 255, 0.274) solid 20px;  */
+            /* border-top-left-radius: 25px ; */
+            /* border-collapse: collapse; */
+            margin-top: 20px;
+            background-color: wheat;
+            box-shadow: 0 2px 5px rgba(0, 0, blue, 0.1);
+        }
+
+        th,
+        tr {
+            border: 2px solid #000000;
+            border-radius: 2px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+            background-color: rgb(0, 0, 0);
+            font-size: large;
+        }
+        tr{
+           font-size: large;
+           font-family: 'Courier New', Courier, monospace;
+        }
+
+        th::first-letter {
+            color: rgb(0, 145, 255);
+        }
+
+        tr:nth-child(even) {
+            background-color: aquamarine;
+        }
+
+        tr:nth-child(odd) {
+            background-color: thistle;
+        }
+
+        /*_________________________________________________________*/
+        footer {
+            margin-top: auto;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            background: linear-gradient(180deg, hsl(0, 0%, 99%) 0%, hsl(0, 0%, 48%) 100%);
+            position: relative;
+        }
+
+        h4 {
+            position: absolute;
+            bottom: 80%;
+            text-transform: capitalize;
+            font-size: 25px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif, 'Times New Roman', Times, serif;
+        }
+
+        h4::first-letter {
+            font-size: 30px;
+            color: rgb(255, 0, 0);
+        }
+
+        .wsp {
+            position: absolute;
+            left: 20%;
+            top: 40%;
+            z-index: 99;
+            transition: transform 0.15s;
+        }
+
+        .insta {
+            position: absolute;
+            left: 40%;
+            top: 40%;
+            z-index: 99;
+            transition: transform 0.15s;
+        }
+
+        .fb {
+            position: absolute;
+            left: 60%;
+            top: 40%;
+            z-index: 99;
+            transition: transform 0.15s;
+        }
+
+        .gmail {
+            position: absolute;
+            left: 80%;
+            top: 40%;
+            z-index: 99;
+            transition: transform 0.15s;
+        }
+
+        .wsp:hover {
+            transform: translate(-10px, -10px);
+            filter: brightness(1.1);
+        }
+
+        .insta:hover {
+            transform: translate(-10px, -10px);
+            filter: brightness(1.1);
+        }
+
+        .fb:hover {
+            transform: translate(-10px, -10px);
+            filter: brightness(1.1);
+        }
+
+        .gmail:hover {
+            transform: translate(-10px, -10px);
+            filter: brightness(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>data bage</h1>
+        <a href="./home.html" class="link">
+            <img src="./images/Exit.png" alt="">
+        </a>
+    </header>
+
+    <div class="main">
+        <table id="cars_table">
+            <thead>
+                <th>Comapany</th>
+                <th>Version</th>
+                <th>Model</th>
+                <th>Pid</th>
+                <th>Type</th>
+            </thead>
+            <tbody id="tabel_body">
+                <!-- data will add here automaticly  -->
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        <h4>Contact Us </h4>
+        <a href="https://web.whatsapp.com/" class="wsp">
+            <img src="./images/whatsapp.png" alt="">
+        </a>
+        <a href="https://www.instagram.com/?hl=en" class="insta">
+            <img src="./images/instagram.png" alt="">
+        </a>
+        <a href="https://www.facebook.com/" class="fb">
+            <img src="./images/facebook.png" alt="">
+        </a>
+        <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl" class="gmail">
+            <img src="./images/gmail.png" alt="">
+        </a>
+    </footer>
+    <script>
+        function carDatas() {
+            let cars = JSON.parse(localStorage.getItem("cars")) || [];
+            let tb = document.getElementById("tabel_body");
+
+            // to delete the content of the table before the show 
+            tb.innerHTML = "";
+
+            // (car) like i in normal for loop
+            cars.forEach((car) => {
+                let row = `
+            <tr>
+                <td>${car.com}</td>
+                <td>${car.ver}</td>
+                <td>${car.mod}</td>
+                <td>${car.id}</td>
+                <td>${car.typ}</td>
+                
+                </tr> `
+                    ;
+                tb.innerHTML += row;
+
+            });
+            console.log("datas are :",cars);
+            
+        }
+        window.onload = carDatas;
+    </script>
+</body>
+
+</html>
